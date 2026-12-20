@@ -32,4 +32,4 @@
 
 ## 本项目运行与验证
 
-使用 Node.js 22 执行 `node tests/check.cjs`。本地预览运行 `npx --yes http-server@14.1.1 . -a 127.0.0.1 -p 8080 -c-1`。静态文件无需构建。按 README.md 在浏览器验证双入口、模拟签到、简报和实地数据隔离。
+使用 Node.js 22 执行 `node tests/check.cjs`。本地预览运行 `npx --yes http-server@14.1.1 . -a 127.0.0.1 -p 8080 -c-1`。静态文件无需构建。按 README.md 在浏览器验证案例切换、模拟签到、外拓日报和实地数据隔离。

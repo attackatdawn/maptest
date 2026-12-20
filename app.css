@@ -1,4 +1,4 @@
-/* 外拓演示的宿主栏与地图 */
+/* 外拓工作台与地图 */
 :root {
   --ink: #152e4b;
   --muted: #61758a;
@@ -10,12 +10,6 @@
   --mast: 72px;
   --ui: 72px;
   --shadow: 0 5px 20px #132f5210;
-}
-body[data-host='wecom'] {
-  --primary: #0c8268;
-  --pale: #e3f7ef;
-  --deep: #095049;
-  --accent: #cdf3e9;
 }
 body {
   font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
@@ -43,8 +37,6 @@ p {
 .row,
 .kicker,
 .inline,
-.host-switch,
-.host-switch button,
 .field-toggle,
 .shop-name,
 .address,
@@ -101,28 +93,6 @@ p {
   padding: 3px 8px;
   white-space: nowrap;
 }
-.host-switch {
-  margin-left: auto;
-  background: #eff3f8;
-  padding: 4px;
-  gap: 2px;
-  border-radius: 11px;
-}
-.host-switch button {
-  gap: 6px;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 550;
-  color: #65768b;
-}
-.host-switch button[aria-pressed='true'] {
-  background: white;
-  box-shadow: 0 2px 5px #183b6614;
-  color: var(--primary);
-}
-.host-switch .icon,
 .kicker .icon,
 .inline .icon,
 .address .icon {
@@ -130,14 +100,14 @@ p {
   height: 16px;
 }
 .field-toggle {
-  font-size: 13px;
-  color: var(--muted);
-  margin-left: 6px;
-  min-height: 38px;
-}
-.field-mode .field-toggle {
   margin-left: auto;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 550;
   color: var(--primary);
+  background: var(--pale);
+  border-radius: 9px;
 }
 #shell {
   display: flex;
@@ -898,26 +868,9 @@ summary {
     width: 21px;
     height: 21px;
   }
-  .host-switch {
-    gap: 1px;
-    padding: 3px;
-  }
-  .host-switch button {
-    height: 29px;
-    font-size: 12px;
-    padding: 0 9px;
-    gap: 4px;
-  }
-  .host-switch .icon {
-    width: 15px;
-    height: 15px;
-  }
   .demo-tag {
     font-size: 10px;
     padding: 2px 6px;
-  }
-  body:not(.field-mode) .field-toggle {
-    display: none;
   }
   #shell,
   #demo {
@@ -1138,10 +1091,6 @@ summary {
   .mast {
     padding: 0 10px;
     gap: 5px;
-  }
-  .host-switch button {
-    font-size: 11px;
-    padding: 0 6px;
   }
   .stop {
     padding: 12px;

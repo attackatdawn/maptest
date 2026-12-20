@@ -14,7 +14,6 @@ const byId = (id) => shops.get(id),
     ].join('-');
   };
 const fresh = () => ({
-  host: 'bank',
   caseId: 'west',
   plan: [],
   clients: [],
@@ -29,15 +28,30 @@ let demo = fresh(),
   zoom = 1,
   customerSearch = '',
   customerFilter = '全部';
+const reportTitle = '【泉州城区支行 · 外拓日报演示】';
+// 旧版记录保留拜访内容和原始时间，读取时统一系统生成的标题。
+function restoreDemo(raw) {
+  const record = JSON.parse(raw);
+  if (!record || !scenarios.some((s) => s.id === record.caseId)) return fresh();
+  const { caseId, plan, clients, arrivals, visits, reports } = record;
+  return {
+    caseId,
+    plan,
+    clients,
+    arrivals,
+    visits,
+    reports: reports.map(({ at, text }) => ({
+      at,
+      text: text.replace(/^【[^】\n]+ · 外拓简报示例】/, reportTitle),
+    })),
+  };
+}
 try {
-  const v = JSON.parse(localStorage.getItem(DEMO_STORE));
-  if (v && scenarios.some((s) => s.id === v.caseId)) demo = v;
+  demo = restoreDemo(localStorage.getItem(DEMO_STORE));
 } catch {}
 const current = () => scenarios.find((s) => s.id === demo.caseId),
   done = (id) => demo.visits[id],
-  planned = (id) => demo.plan.includes(id),
-  wecom = () => demo.host === 'wecom',
-  reportName = () => (wecom() ? '企微简报' : '行内上报');
+  planned = (id) => demo.plan.includes(id);
 const closeModal = () => $('dialog').close(),
   clockText = (at) =>
     new Date(at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false });
@@ -64,7 +78,7 @@ function persist() {
 window.addEventListener('storage', (e) => {
   if (e.key === DEMO_STORE && e.newValue) {
     try {
-      demo = JSON.parse(e.newValue);
+      demo = restoreDemo(e.newValue);
       render();
     } catch {}
   }
@@ -80,6 +94,7 @@ const items = [
   ['desk', 'grid', '工作台'],
 ];
 function go(name) {
+  $('toast').hidden = true;
   if (real) fieldMode(false);
   closeModal();
   pageName = name;
@@ -96,11 +111,7 @@ function render() {
         `<button data-page="${key}" aria-current="${pageName === key ? 'page' : 'false'}">${icon(n)}<span>${title}</span>${key === 'plan' && count ? `<i>${count}</i>` : ''}</button>`,
     )
     .join('');
-  document.body.dataset.host = demo.host;
   document.body.dataset.view = pageName;
-  document
-    .querySelectorAll('button[data-host]')
-    .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.host === demo.host)));
   const home = pageName === 'explore';
   ['caseHead', 'demoMap', 'caseList'].forEach((id) => ($(id).hidden = !home));
   $('otherPage').hidden = home;
@@ -251,7 +262,7 @@ function planView() {
   return (
     pageHead(
       '拜访计划',
-      '按街区安排走访，进度在两个入口间共享。',
+      '按街区安排走访，签到后填写拜访结果。',
       btn('gallery', icon('plus') + '选案例'),
     ) +
     (total
@@ -265,7 +276,7 @@ function planView() {
  ${s.clients.map((p, i) => (!planned(p.id) ? '' : `<div class="card task"><div class="row"><button class="shop-name" data-action="detail" data-id="${p.id}"><b class="num">${i + 1}</b>${p.name}</button><span class="topic">${done(p.id) ? '已拜访' : demo.arrivals[p.id] ? '已签到' : '待拜访'}</span></div><p>${p.address} · ${p.product}</p><div class="row">${done(p.id) ? `<span>${esc(done(p.id).result)}</span>` : btn('remove', '移出计划', p.id, 'quiet')}${done(p.id) ? btn('review', '查看记录', p.id) : btn('start', demo.arrivals[p.id] ? '继续记录' : '模拟签到', p.id, 'solid')}</div></div>`)).join('')}`,
       )
       .join('') +
-    (visited ? btn('report', '生成' + reportName(), '', 'solid wide') : '')
+    (visited ? btn('report', '生成外拓日报', '', 'solid wide') : '')
   );
 }
 function startVisit(id) {
@@ -324,7 +335,7 @@ function review(id) {
     next = p.group.clients.find((c) => planned(c.id) && !done(c.id));
   modal(
     '拜访记录',
-    `<div class="kicker">${p.name} · ${v.day} · ${esc(v.result)}</div><div class="note-box"><b>沟通纪要</b><p>${esc(v.note)}</p><b>下次跟进 ${esc(v.follow)}</b><p>${esc(v.next || '暂无安排')}</p></div><div class="actions">${btn('start', '编辑记录', id)}${btn('report', reportName(), '', 'solid')}</div>${wecom() && v.result !== '暂不跟进' ? btn('draft', '拟写企微回访消息', id, 'soft wide') : ''}${next ? btn('detail', '下一站 · ' + next.name, next.id, 'soft wide') : btn('history', '查看拜访足迹', '', 'soft wide')}`,
+    `<div class="kicker">${p.name} · ${v.day} · ${esc(v.result)}</div><div class="note-box"><b>沟通纪要</b><p>${esc(v.note)}</p><b>下次跟进 ${esc(v.follow)}</b><p>${esc(v.next || '暂无安排')}</p></div><div class="actions">${btn('start', '编辑记录', id)}${btn('report', '外拓日报', '', 'solid')}</div>${next ? btn('detail', '下一站 · ' + next.name, next.id, 'soft wide') : btn('history', '查看拜访足迹', '', 'soft wide')}`,
   );
 }
 function bookView() {
@@ -359,7 +370,7 @@ function customerList() {
 const visits = () => Object.keys(demo.visits).sort((a, b) => done(b).at - done(a).at);
 function historyView() {
   return (
-    pageHead('拜访足迹', '按完成时间回看模拟走访。', btn('report', reportName())) +
+    pageHead('拜访足迹', '按完成时间回看模拟走访。', btn('report', '外拓日报')) +
     (visits()
       .map((id) => {
         const v = done(id),
@@ -376,7 +387,7 @@ function deskView() {
     .filter((id) => done(id).follow)
     .sort((a, b) => done(a).follow.localeCompare(done(b).follow));
   return (
-    pageHead('外拓工作台', (wecom() ? '企业微信' : '行内 App') + ' · 泉州城区支行 · 模拟客户经理') +
+    pageHead('外拓工作台', '泉州城区支行 · 模拟客户经理') +
     `<section class="summary-box"><div class="row"><strong>今日外拓</strong><small>${today()}</small></div>
  <div class="metrics">${[
    ['待拜访', demo.plan.filter((id) => !done(id)).length],
@@ -386,19 +397,19 @@ function deskView() {
  ]
    .map(([title, n]) => `<div><b>${n}</b>${title}</div>`)
    .join('')}</div>
- ${btn('report', icon(wecom() ? 'chat' : 'bank') + '生成' + reportName(), '', 'paper wide')}</section>
+ ${btn('report', icon('bank') + '生成外拓日报', '', 'paper wide')}</section>
  <h2 class="group-title">跟进提醒</h2>${next.map((id) => btn('review', `<span>${byId(id).name}</span><span>${esc(done(id).follow)} ${icon('chevron')}</span>`, id, 'menu-line')).join('') || '<p class="hint">保存拜访结果时选择下次跟进日期，即可在这里查看。</p>'}
  <h2 class="group-title">演示工具</h2>
  ${[
    ['sample', 'play', '载入示例结果 · ' + current().title],
    ['gallery', 'swap', '切换走访案例'],
-   ['archive', 'list', '本机简报记录'],
+   ['archive', 'list', '本机日报记录'],
    ['field', 'locate', '进入实地模式'],
    ['reset', 'route', '重置演示数据'],
  ]
    .map(([action, n, label]) => btn(action, tiny(n, label) + icon('chevron'), '', 'menu-line'))
    .join('')}
- <p class="hint">示例数据只保存在此浏览器。两个入口共用同一份演示记录，未连接行内系统或企业微信。切勿输入真实客户信息。</p>`
+ <p class="hint">示例数据只保存在此浏览器。未连接行内系统。切勿输入真实客户信息。</p>`
   );
 }
 function report() {
@@ -406,10 +417,10 @@ function report() {
   if (!ids.length)
     return modal(
       '今日暂无拜访记录',
-      `<p class="hint">先选一家店模拟签到，填入示例并保存结果，就能生成今日简报。</p>${btn('detail', '试访 · ' + current().clients[0].name, current().clients[0].id, 'solid wide')}`,
+      `<p class="hint">先选一家店模拟签到，填入示例并保存结果，就能生成外拓日报。</p>${btn('detail', '试访 · ' + current().clients[0].name, current().clients[0].id, 'solid wide')}`,
     );
   const text = [
-    wecom() ? '【企业微信 · 外拓简报示例】' : '【泉州城区支行 · 外拓日报演示】',
+    reportTitle,
     today() +
       '  走访 ' +
       ids.length +
@@ -419,12 +430,12 @@ function report() {
     ...ids.map((id, i) => {
       const c = byId(id),
         v = done(id);
-      return `${i + 1}. ${c.name} · ${v.result}\n${wecom() ? '' : c.group.title + ' / ' + c.product + ' / ' + clockText(v.at) + '\n' + v.note + '\n'}${v.follow ? '跟进 ' + v.follow + ' ' : ''}${v.next || '暂无安排'}`;
+      return `${i + 1}. ${c.name} · ${v.result}\n${c.group.title} / ${c.product} / ${clockText(v.at)}\n${v.note}\n${v.follow ? '跟进 ' + v.follow + ' ' : ''}${v.next || '暂无安排'}`;
     }),
   ].join('\n\n');
   modal(
-    reportName() + '预览',
-    `<pre class="report" id="reportText">${esc(text)}</pre><p class="hint">${wecom() ? '供团队沟通使用。' : '模拟接收人 · 支行负责人。'}仅保存在本机，不会发送消息或上传至行内系统。</p><div class="actions">${btn('copy', '复制文本')}${btn('store', wecom() ? '保存简报' : '模拟上报', '', 'solid')}</div>`,
+    '外拓日报预览',
+    `<pre class="report" id="reportText">${esc(text)}</pre><p class="hint">模拟接收人 · 支行负责人。仅保存在本机，不会发送消息或上传至行内系统。</p><div class="actions">${btn('copy', '复制文本')}${btn('store', '模拟上报', '', 'solid')}</div>`,
   );
 }
 
@@ -433,12 +444,10 @@ function fieldMode(on) {
   real = on;
   $('field').hidden = !on;
   $('demoNav').hidden = $('demo').hidden = on;
-  document.querySelector('.host-switch').hidden = on;
   $('modeTag').textContent = on ? '实地' : '演示';
   $('modeBtn').textContent = on ? '返回演示' : '实地模式';
   document.body.classList.toggle('field-mode', on);
   if (on) {
-    document.body.dataset.host = 'bank';
     openField();
   } else {
     if (data.active?.running) pauseRoute();
@@ -457,14 +466,8 @@ document.addEventListener('input', (e) => {
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b || real) return;
-  const { action, id, host, page } = b.dataset;
+  const { action, id, page } = b.dataset;
   if (page) return go(page);
-  if (host) {
-    demo.host = host;
-    render();
-    if (persist()) toast(wecom() ? '企业微信演示 · 可生成企微简报' : '行内 App 演示 · 可预览拜访上报');
-    return;
-  }
   if (!action) return;
   const p = byId(id);
   switch (action) {
@@ -472,8 +475,6 @@ document.addEventListener('click', async (e) => {
       return previewSamples();
     case 'seed':
       return seed();
-    case 'draft':
-      return followDraft(id);
     case 'gallery':
       return gallery();
     case 'case':
@@ -534,14 +535,9 @@ document.addEventListener('click', async (e) => {
       return report();
     case 'copy':
       try {
-        await navigator.clipboard.writeText($('draft')?.value ?? $('reportText').textContent);
+        await navigator.clipboard.writeText($('reportText').textContent);
         inform('已复制，请核对后使用。');
       } catch {
-        if ($('draft')) {
-          $('draft').select();
-          inform('请手动复制回访草稿。');
-          return;
-        }
         const range = document.createRange();
         range.selectNodeContents($('reportText'));
         window.getSelection().removeAllRanges();
@@ -550,30 +546,30 @@ document.addEventListener('click', async (e) => {
       }
       return;
     case 'store':
-      demo.reports.unshift({ host: demo.host, at: Date.now(), text: $('reportText').textContent });
+      demo.reports.unshift({ at: Date.now(), text: $('reportText').textContent });
       demo.reports.length = Math.min(demo.reports.length, 30);
       closeModal();
-      if (persist()) toast('已保存至工作台的本机简报记录，未对外发送。');
+      if (persist()) toast('已保存至工作台的本机日报记录，未对外发送。');
       return;
     case 'archive':
       return modal(
-        '本机简报记录',
+        '本机日报记录',
         demo.reports
           .map(
             (r) =>
-              `<details><summary>${new Date(r.at).toLocaleString('zh-CN')} · ${r.host === 'bank' ? '行内上报' : '企微简报'}</summary><pre class="report">${esc(r.text)}</pre></details>`,
+              `<details><summary>${new Date(r.at).toLocaleString('zh-CN')} · 外拓日报</summary><pre class="report">${esc(r.text)}</pre></details>`,
           )
-          .join('') || '<p class="hint">暂无保存的简报。这里最多保留最近 30 条。</p>',
+          .join('') || '<p class="hint">暂无保存的日报。这里最多保留最近 30 条。</p>',
       );
     case 'reset':
       return modal(
         '重置演示数据',
-        `<p class="hint">清除两个模拟入口的计划、收藏、拜访与简报。实地模式的数据会保留。</p><div class="actions">${btn('cancel', '取消')}${btn('clear', '确认重置', '', 'solid')}</div>`,
+        `<p class="hint">清除演示计划、收藏、拜访与日报。实地模式的数据会保留。</p><div class="actions">${btn('cancel', '取消')}${btn('clear', '确认重置', '', 'solid')}</div>`,
       );
     case 'cancel':
       return closeModal();
     case 'clear':
-      demo = { ...fresh(), host: demo.host };
+      demo = fresh();
       customerFilter = '全部';
       customerSearch = '';
       return choose('west');
@@ -582,7 +578,6 @@ document.addEventListener('click', async (e) => {
   persist();
 });
 const params = new URLSearchParams(location.search);
-if (['bank', 'wecom'].includes(params.get('host'))) demo.host = params.get('host');
 if (scenarios.some((s) => s.id === params.get('case'))) demo.caseId = params.get('case');
 render();
 if (params.get('mode') === 'field') fieldMode(true);
@@ -623,17 +618,4 @@ function seed() {
   });
   go('desk');
   persist();
-}
-function followDraft(id) {
-  const c = byId(id),
-    v = done(id);
-  const date = v.follow ? '在' + v.follow : '之后';
-  const message =
-    v.result === '未见负责人'
-      ? `您好，想和您约个方便的时间，了解一下贵店在${c.product}方面的需求。请问哪天合适？`
-      : `您好，感谢您抽时间交流。关于之前聊到的${c.product}，我可以准备一份示例，${date}再和您沟通一下。您看什么时间方便？`;
-  modal(
-    '企微回访草稿',
-    `<p class="hint">${c.name} · 可编辑后复制，演示不会向客户发送消息。</p><label class="field">回访内容<textarea id="draft" rows="6" maxlength="500">${esc(message)}</textarea></label>${btn('copy', '复制回访草稿', '', 'solid wide')}`,
-  );
 }

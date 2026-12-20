@@ -10,9 +10,9 @@
     />
     <title>行访 · 客户经理工作台</title>
     <link rel="stylesheet" href="./base.css" />
-    <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./app.css?v=2" />
   </head>
-  <body data-view="explore" data-host="bank">
+  <body data-view="explore">
     <svg hidden xmlns="http://www.w3.org/2000/svg">
       <defs>
         <symbol id="i-compass" viewBox="0 0 24 24">
@@ -106,14 +106,6 @@
         >行访
       </button>
       <span class="app-name">客户经理外拓工作台</span><span class="demo-tag" id="modeTag">演示</span>
-      <div class="host-switch" aria-label="模拟运行环境">
-        <button data-host="bank">
-          <svg class="icon"><use href="#i-bank" /></svg>行内 App
-        </button>
-        <button data-host="wecom">
-          <svg class="icon"><use href="#i-chat" /></svg>企业微信
-        </button>
-      </div>
       <button class="field-toggle" id="modeBtn">实地模式</button>
     </header>
     <div id="shell">
@@ -359,6 +351,6 @@
     <script src="./cases.js"></script>
     <script src="./field.js"></script>
     <script src="./legacy.js"></script>
-    <script src="./app.js"></script>
+    <script src="./app.js?v=2"></script>
   </body>
 </html>
