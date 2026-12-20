@@ -1,101 +1,364 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245fcb"><meta name="description" content="行访，银行客户经理的移动拜访工作台。记录路线、发现附近商户、管理客户跟进。">
-<title>行访 · 客户经理工作台</title>
-<style>
-:root{--ink:#19345b;--muted:#708199;--primary:#245fcb;--accent:#dceaff;--paper:#f5f8fd;--line:#dfe7f2;--white:#fff;--shadow:0 8px 32px #153d7512;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0}button:disabled{opacity:.45;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid #8db9ff;outline-offset:3px}input,textarea,select{outline-color:var(--primary)}button{color:inherit}a{color:var(--primary)}[hidden]{display:none!important}.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.brand{display:flex;align-items:center;gap:11px}.brandmark{display:grid;place-items:center;background:var(--primary);color:var(--accent);width:39px;height:39px;border-radius:13px}.brand strong{font-size:24px;letter-spacing:2px}.brand small{font-size:11px;letter-spacing:2px;color:var(--muted);display:block;margin-top:2px}.topbar{height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;border-bottom:1px solid var(--line);background:#fff}.topright{display:flex;align-items:center;gap:20px;font-size:13px;color:var(--muted)}.avatar{width:38px;height:38px;border-radius:50%;background:#edf3ff;display:grid;place-items:center;color:var(--primary);font-weight:600}.workspace{max-width:1600px;margin:auto;display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100dvh - 88px);position:relative}.sidebar{background:var(--paper);overflow:auto;border-right:1px solid var(--line);padding:28px 24px 100px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:650;color:var(--primary);margin:0 0 10px}.heading{display:flex;justify-content:space-between;align-items:center}.heading h1{font-size:27px;letter-spacing:-1px;margin:0;font-weight:650}.heading p{font-size:12px;color:var(--muted);margin:9px 0 22px}.iconbtn{width:40px;height:40px;display:grid;place-items:center;background:white;border:1px solid var(--line);border-radius:12px}.searchbox{display:flex;align-items:center;gap:9px;padding:6px 7px 6px 13px;background:white;border:1px solid var(--line);border-radius:14px}.searchbox input{border:0;min-width:0;width:100%;font-size:14px;background:transparent;padding:7px 0;color:var(--ink)}.searchbox button{height:36px;width:38px;border-radius:10px;background:var(--primary);color:white;display:grid;place-items:center;flex:none}.cityline{display:flex;align-items:center;gap:8px;margin:10px 1px 14px;color:var(--muted);font-size:11px}.cityline input{font-size:12px;border:0;border-bottom:1px dashed #bccbe2;background:transparent;width:118px;padding:4px;color:var(--ink)}.destination{margin:14px 0 20px;padding:13px 14px;background:#eaf2ff;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:13px}.destination .icon{color:var(--primary)}.destination div{flex:1;min-width:0}.destination small{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.destination strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:600}.textbtn{background:transparent;color:var(--primary);font-size:12px;padding:7px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 13px}.sectionhead h2{font-size:17px;letter-spacing:-.4px;margin:0}.sectionhead small{font-size:11px;color:var(--muted)}.radius{background:#fff;border:1px solid var(--line);color:var(--primary);font-size:12px;border-radius:8px;padding:7px}.chips{display:flex;gap:7px;overflow:auto;padding-bottom:5px;scrollbar-width:none}.chip{border:1px solid var(--line);border-radius:9px;background:white;padding:9px 13px;font-size:12px;white-space:nowrap}.chip.active{background:var(--primary);border-color:var(--primary);color:white}.keyword{display:flex;gap:7px;margin:12px 0}.keyword input{width:100%;min-width:0;border:1px solid var(--line);background:white;border-radius:10px;padding:11px;font-size:12px}.keyword button{white-space:nowrap;background:var(--accent);border-radius:10px;font-size:12px;padding:0 14px}.listmeta{font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;margin:15px 0 11px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:10px}.poi-top{display:flex;gap:11px;align-items:flex-start}.poi-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:#edf3ff;color:#4d79b8;flex:none}.poi-main{flex:1;min-width:0}.poi-main h3{font-size:14px;line-height:1.5;margin:0 0 5px;font-weight:600}.poi-main p{font-size:11px;line-height:1.6;margin:0;color:var(--muted)}.distance{font-size:11px;color:var(--primary);white-space:nowrap}.tags{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.tag{font-size:10px;line-height:1.8;padding:2px 7px;border-radius:5px;background:#eff5ff;color:#4974ad}.tag.warm{background:#edf4ff;color:#557eb2}.cardfoot{border-top:1px solid #edf2f9;padding-top:10px;display:flex;justify-content:space-between;align-items:center}.smallbtn{background:#eef4ff;color:var(--primary);padding:8px 11px;border-radius:8px;font-size:11px}.smallbtn.primary{background:var(--primary);color:white}.empty{padding:30px 18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.9;border:1px dashed #d2def0;border-radius:14px;margin:14px 0;background:#ffffff60}.empty .icon{width:31px;height:31px;display:block;margin:0 auto 12px;color:#8da7ca}.empty strong{display:block;color:var(--ink);font-size:14px;font-weight:550;margin-bottom:5px}.source{font-size:10px;color:#8798b0;line-height:1.8;margin:16px 0}.maparea{position:relative;overflow:hidden;background:#eaf1fa;min-height:300px}#map{height:100%;width:100%}.map-top{position:absolute;left:24px;right:24px;top:22px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;z-index:10}.mapbadge{font-size:11px;border:1px solid #ffffffa0;background:#fffffff0;padding:10px 13px;border-radius:10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;background:#93aacb;border-radius:50%;flex:none}.dot.live{background:#3487ea;box-shadow:0 0 0 4px #3487ea15}.map-controls{position:absolute;right:22px;bottom:164px;display:grid;gap:8px;z-index:10}.map-controls .iconbtn{box-shadow:var(--shadow);width:44px;height:44px}.mapnotice{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:290px;background:#ffffffed;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;z-index:9;font-size:13px;line-height:1.9;box-shadow:var(--shadow)}.mapnotice p{margin:6px 0;color:var(--muted);font-size:12px}.mapnotice button{margin-top:8px}.recordbar{position:absolute;left:24px;right:24px;bottom:28px;background:#fff;border:1px solid #fff;border-radius:18px;box-shadow:0 8px 40px #1b4f9420;padding:18px 20px;z-index:12;display:flex;align-items:center;gap:22px}.recordlabel{flex:1;min-width:0}.recordlabel strong{font-size:14px;display:block}.recordlabel small{font-size:10px;color:var(--muted);display:block;margin-top:7px}.metric{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-1px;white-space:nowrap}.metric small{display:block;font-size:10px;letter-spacing:0;color:var(--muted);font-weight:400;margin-top:4px}.startbtn{background:var(--primary);color:white;border-radius:12px;padding:13px 18px;display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;white-space:nowrap}.stopbtn{padding:13px 14px;background:#f8ece5;color:#a35c42;border-radius:12px;white-space:nowrap;font-size:12px}.nav{position:absolute;left:0;bottom:0;width:400px;height:78px;padding:10px 16px;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:20}.nav button{display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;color:#8a9ab3;background:transparent;border-radius:10px;font-size:10px}.nav button.active{color:var(--primary);background:#eaf2ff}.nav .icon{width:20px;height:20px}.viewtitle{font-size:24px;margin:0 0 8px;letter-spacing:-.6px}.sub{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 22px}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.stat{border:1px solid var(--line);border-radius:13px;background:white;padding:17px}.stat b{display:block;font-size:26px;font-weight:550}.stat span{display:block;font-size:11px;color:var(--muted);margin-top:6px}.field{display:block;margin:14px 0;font-size:12px;color:var(--muted)}.field input,.field textarea,.field select{display:block;width:100%;margin-top:7px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);font-size:14px}.field textarea{resize:vertical;min-height:90px}.wide{width:100%;margin-top:10px}.mutedbox{padding:14px;background:#edf3fd;border-radius:12px;font-size:12px;line-height:1.9;color:#627b9c}.settings-row{padding:16px 0;border-bottom:1px solid var(--line);font-size:13px;display:flex;align-items:center;justify-content:space-between}.settings-row small{font-size:11px;color:var(--muted)}.toast{position:fixed;bottom:105px;left:50%;transform:translateX(-50%);background:#19345bf2;color:#fff;padding:12px 18px;border-radius:12px;max-width:90vw;width:max-content;font-size:13px;line-height:1.7;z-index:100;box-shadow:var(--shadow)}dialog{border:1px solid var(--line);border-radius:22px;width:min(430px,calc(100vw - 28px));padding:24px;color:var(--ink);max-height:85dvh;overflow:auto;box-shadow:0 20px 80px #153d7533}dialog::backdrop{background:#15345866;backdrop-filter:blur(4px)}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.dialoghead h2{font-size:19px;margin:0}.dialogbody{font-size:13px;line-height:1.8;color:var(--muted)}.actions{display:flex;gap:8px;margin-top:18px}.actions>*{flex:1}.result{width:100%;display:block;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);background:transparent}.result strong{font-size:14px;display:block}.result small{font-size:11px;color:var(--muted);display:block;line-height:1.6;margin-top:5px}.pin{width:30px;height:30px;border:2px solid #fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#2768d4;color:#fff;box-shadow:0 2px 8px #19345b30;display:grid;place-items:center}.pin span{transform:rotate(45deg);font-size:12px;font-weight:600}.pin.dest{background:#5c83de}.userpin{width:19px;height:19px;border:3px solid white;background:#188dd5;border-radius:50%;box-shadow:0 0 0 9px #218ed51c}.banner{font-size:11px;background:#fff2d8;color:#92722e;padding:10px;border-radius:10px;margin:12px 0;line-height:1.7}.timeline{margin:8px 0;font-size:12px;color:var(--muted)}.loading{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.5}}.desktop-label{display:block}.privacy{font-size:11px;line-height:1.9;color:var(--muted)}
-@media(min-width:1500px){.workspace{grid-template-columns:430px 1fr}.nav{width:430px}.sidebar{padding:32px 30px 100px}}
-@media(max-width:800px){.topbar{height:65px;padding:0 18px}.brandmark{width:32px;height:32px;border-radius:10px}.brand strong{font-size:21px}.brand small{font-size:8px}.topright{gap:10px}.topright>span{display:none}.avatar{width:32px;height:32px;font-size:12px}.workspace{display:flex;flex-direction:column;height:auto;min-height:calc(100dvh - 65px)}.sidebar{display:contents;border:0}.discover-intro{padding:19px 18px 4px;order:0;background:var(--paper)}.heading h1{font-size:23px}.heading p{font-size:11px;margin:6px 0 15px}.eyebrow{font-size:9px;margin-bottom:8px}.heading>.iconbtn{width:35px;height:35px}.cityline{margin:6px 0 8px}.maparea{order:1;height:370px;flex:none;margin:0 12px;border-radius:18px;border:1px solid var(--line)}.map-top{left:12px;right:12px;top:12px}.mapbadge{font-size:10px;padding:8px 10px}.map-top>.mapbadge:last-child{display:none}.map-controls{right:12px;bottom:110px;gap:6px}.map-controls .iconbtn{width:37px;height:37px;border-radius:10px}.recordbar{left:10px;right:10px;bottom:12px;border-radius:13px;padding:12px;gap:12px;flex-wrap:wrap}.recordlabel{display:none}.metric{font-size:19px;flex:1}.metric small{font-size:9px}.startbtn{font-size:12px;padding:12px}.startbtn .icon{width:17px;height:17px}.stopbtn{padding:12px;font-size:11px}.mapnotice{top:37%;padding:15px;width:260px;font-size:12px}.discover-results{order:2;padding:0 18px 96px;background:var(--paper)}.destination{margin:13px 0 18px;padding:11px}.sectionhead{margin:17px 0 12px}.nav{position:fixed;width:100%;height:calc(66px + env(safe-area-inset-bottom));padding:7px 14px calc(7px + env(safe-area-inset-bottom));z-index:50}.nav button{font-size:10px;gap:3px}.nav button.active{background:transparent}.nav button.active .icon{background:#e3edff;border-radius:8px;box-shadow:0 0 0 6px #e3edff}.nav button span{margin-top:3px}.other-view{padding:26px 20px 100px;min-height:calc(100dvh - 65px)}body:not([data-view="discover"]) .maparea{display:none}.toast{bottom:90px}.desktop-label{display:none}.card{padding:14px}.chips{margin-right:-18px;padding-right:18px}.searchbox input{font-size:16px}.source{margin-bottom:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body data-view="discover">
-<svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5 5-3Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h8a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h8"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v2"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/></symbol><symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 10l2-7h14l2 7M3 10c1 3 4 3 6 0 1 3 5 3 6 0 2 3 5 3 6 0M9 21v-7h6v7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 0-1 2-1 2m0 3h.01"/></symbol>
-</defs></svg>
-<header class="topbar"><div class="brand"><div class="brandmark"><svg class="icon"><use href="#i-route"/></svg></div><div><strong>行访</strong><small>每一步，都有新机会</small></div></div><div class="topright"><span>客户经理移动工作台</span><span id="dateLabel"></span><div class="avatar" aria-label="客户经理">经</div></div></header>
-<main class="workspace"><aside class="sidebar">
-<section class="discover-intro" data-discover><p class="eyebrow">发现下一位客户</p><div class="heading"><div><h1>把拜访，变成机会。</h1><p>找到目的地，也发现下一位客户。</p></div><button class="iconbtn" id="helpBtn" aria-label="使用说明"><svg class="icon"><use href="#i-help"/></svg></button></div>
-<form id="destinationForm" class="searchbox"><svg class="icon"><use href="#i-search"/></svg><input id="destinationInput" type="search" placeholder="搜索目的地、企业或商圈" aria-label="目的地名称" maxlength="80" required autocomplete="off"><button aria-label="搜索目的地"><svg class="icon"><use href="#i-arrow"/></svg></button></form><label class="cityline">搜索城市 <input id="cityInput" placeholder="全国（可填城市）" aria-label="搜索城市" maxlength="30"><span>支持全国地点搜索</span></label></section>
-<section class="discover-results" data-discover><div class="destination"><svg class="icon"><use href="#i-pin"/></svg><div><small>商机搜索中心</small><strong id="destinationName">先选择目的地，或定位当前位置</strong></div><button class="textbtn" id="useCenter">地图选点</button></div><div class="sectionhead"><h2>周边商机</h2><select id="radius" class="radius" aria-label="周边搜索半径"><option value="500">500 米内</option><option value="1000" selected>1 公里内</option><option value="3000">3 公里内</option><option value="5000">5 公里内</option></select></div><div class="chips" id="categories"><button class="chip active" data-category="all">全部</button><button class="chip" data-category="dining">餐饮</button><button class="chip" data-category="retail">零售</button><button class="chip" data-category="company">企业</button><button class="chip" data-category="park">园区</button><button class="chip" data-category="hotel">酒店</button></div><form class="keyword" id="nearbyForm"><input id="nearbyKeyword" placeholder="细化搜索，如：咖啡、科技公司" aria-label="周边商机关键词" maxlength="60"><button>查找商机</button></form><div class="listmeta"><span id="resultCount">等待选择搜索中心</span><span>按直线距离排序</span></div><div id="poiList" aria-live="polite"><div class="empty"><svg class="icon"><use href="#i-compass"/></svg><strong>下一位客户，就在附近</strong>搜索拜访目的地，即可发现周边商户、企业与园区。</div></div><button id="loadMore" class="smallbtn wide" hidden>加载更多商机</button><p class="source">地点来源：高德地图 · 商机为待核实的潜在客户线索<br>业务切入建议仅按场所类型提供，不代表实际需求。</p></section>
-<section id="clientsView" class="other-view" hidden><p class="eyebrow">让客户关系持续生长</p><h1 class="viewtitle">我的客户</h1><p class="sub">把发现留下，让每次跟进都有记录。</p><div class="statgrid"><div class="stat"><b id="clientTotal">0</b><span>已收藏客户</span></div><div class="stat"><b id="followTotal">0</b><span>跟进中</span></div></div><label class="field">查找客户<input id="clientFilter" type="search" placeholder="名称、备注或联系人"></label><select id="statusFilter" class="radius" aria-label="客户状态筛选"><option value="">全部状态</option><option>待拜访</option><option>跟进中</option><option>已合作</option><option>暂不跟进</option></select><div id="clientList" style="margin-top:16px"></div></section>
-<section id="routesView" class="other-view" hidden><p class="eyebrow">记录每一段用心的拜访</p><h1 class="viewtitle">拜访足迹</h1><p class="sub">真实记录行走与行车轨迹，回看每一段拜访。</p><div class="mutedbox">记录时请保持页面在前台。切换应用或锁屏可能中断定位；返回后点击继续。距离为定位轨迹估算。</div><div id="activeRouteInfo"></div><div class="statgrid"><div class="stat"><b id="routeTotal">0</b><span>已完成路线</span></div><div class="stat"><b id="routeKm">0.0</b><span>累计公里</span></div></div><div id="routeList"></div></section>
-<section id="settingsView" class="other-view" hidden><p class="eyebrow">你的移动工作台</p><h1 class="viewtitle">工作台</h1><p class="sub">轻装出发，安心保存。</p><div class="card"><div class="poi-top"><div class="poi-icon"><svg class="icon"><use href="#i-users"/></svg></div><div class="poi-main"><h3>银行客户经理</h3><p>商户拓展 · 企业拜访 · 园区走访</p></div></div></div><div class="sectionhead"><h2>数据与备份</h2></div><p class="privacy">客户、备注和路线仅保存在当前设备的此浏览器中，不跨设备同步。清理浏览器数据会删除记录，请定期导出备份。</p><button id="exportAll" class="startbtn wide"><svg class="icon"><use href="#i-download"/></svg>导出完整备份</button><button id="exportClients" class="smallbtn wide">导出客户表格</button><button id="importBtn" class="smallbtn wide">导入备份（合并记录）</button><input id="importFile" type="file" accept="application/json,.json" hidden><div class="sectionhead"><h2>使用说明</h2></div><div class="settings-row"><span>路线定位</span><small>需安全连接与定位权限</small></div><div class="settings-row"><span>地图服务</span><small id="mapServiceStatus">正在连接</small></div><div class="settings-row"><span>使用方式</span><small>打开网页即可使用</small></div><p class="privacy" style="margin-top:20px">地图和地点搜索需要网络。地图服务会接收搜索位置与关键词。仅在你点击定位或开始记录后获取设备位置。商户信息和联系方式以高德返回及实际核实为准。</p><p class="source">行访 · 为有温度的客户关系而设计<br>版本 1.1 / 网页直用版</p></section>
-</aside>
-<section class="maparea" aria-label="拜访地图"><div id="map"></div><div class="map-top"><div class="mapbadge"><span id="mapDot" class="dot"></span><span id="mapStatus">正在连接高德地图</span></div><div class="mapbadge">发现 · 连接 · 拜访</div></div><div id="mapNotice" class="mapnotice"><strong>正在展开你的拜访地图</strong><p>连接高德地图服务中…</p></div><div class="map-controls"><button id="locateBtn" class="iconbtn" aria-label="定位当前位置"><svg class="icon"><use href="#i-locate"/></svg></button><button id="zoomIn" class="iconbtn" aria-label="放大地图"><svg class="icon"><use href="#i-plus"/></svg></button><button id="zoomOut" class="iconbtn" aria-label="缩小地图"><svg class="icon"><use href="#i-minus"/></svg></button></div><div class="recordbar"><div class="recordlabel"><strong id="recordStatus">开启今天的拜访</strong><small id="recordHint">记录真实路线，让每一步可回顾</small></div><div class="metric"><span id="liveKm">0.00</span><small>公里</small></div><div class="metric"><span id="liveTime">00:00</span><small>记录时长</small></div><button id="recordBtn" class="startbtn"><svg class="icon"><use href="#i-play"/></svg><span>开始记录</span></button><button id="finishBtn" class="stopbtn" hidden>结束</button></div></section>
-<nav class="nav" aria-label="主导航"><button data-view="discover" class="active" aria-current="page"><svg class="icon"><use href="#i-compass"/></svg><span>发现</span></button><button data-view="clients"><svg class="icon"><use href="#i-users"/></svg><span>客户</span></button><button data-view="routes"><svg class="icon"><use href="#i-route"/></svg><span>足迹</span></button><button data-view="settings"><svg class="icon"><use href="#i-grid"/></svg><span>工作台</span></button></nav>
-</main>
-<dialog id="dialog"><div class="dialoghead"><h2 id="dialogTitle"></h2><button class="iconbtn" id="closeDialog" aria-label="关闭弹窗"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="dialogBody"></div></dialog><div id="toast" class="toast" role="status" hidden></div>
-<script>
-'use strict';
-const $=id=>document.getElementById(id),icon=n=>'<svg class="icon"><use href="#i-'+n+'"/></svg>',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const STORE='xingfang-v1',categories={all:{type:'050000|060000|170000|120100|100000'},dining:{type:'050000'},retail:{type:'060000'},company:{type:'170000'},park:{type:'',keyword:'产业园'},hotel:{type:'100000'}};
-let data={version:1,clients:[],routes:[],active:null},map=null,destination=null,pois=[],category='all',page=1,total=0,searchSeq=0,markers=[],destMarker=null,userMarker=null,ring=null,routeLines=[],watchId=null,locationGeneration=0,lastLocation=null,wake=null,selectedPoi=null,nearbyBusy=false,recordStarting=false;
-try{const stored=JSON.parse(localStorage.getItem(STORE)||'null');if(stored&&Array.isArray(stored.clients)&&Array.isArray(stored.routes))data=stored;}catch(e){setTimeout(()=>toast('无法读取本地数据，请在工作台检查备份。'),500)}
-if(data.active){data.active.running=false;data.active.since=null;}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(data));return true}catch(e){toast('存储空间不足或浏览器禁止保存，请立即导出备份。');return false}}
-function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,5000)}
-function modal(title,html){$('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;if(!$('dialog').open)$('dialog').showModal()}
-$('closeDialog').onclick=()=>$('dialog').close();$('dialog').addEventListener('click',e=>{if(e.target===$('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
-function requireMap(){if(!map||!window.AMap?.PlaceSearch){toast('地图尚未就绪，请检查网络或重新连接。');return false}return true}
-function coords(p){if(!p)return null;const a=Array.isArray(p)?p:[typeof p.getLng==='function'?p.getLng():p.lng,typeof p.getLat==='function'?p.getLat():p.lat];return a.length>=2&&a.every(Number.isFinite)?a:null}
-function distance(a,b){const R=6371000,d=Math.PI/180,p=(b[1]-a[1])*d,q=(b[0]-a[0])*d;const h=Math.sin(p/2)**2+Math.cos(a[1]*d)*Math.cos(b[1]*d)*Math.sin(q/2)**2;return 2*R*Math.asin(Math.sqrt(Math.min(1,h)))}
-function fmtDist(m){return m<1000?Math.round(m)+' 米':(m/1000).toFixed(1)+' 公里'}
-function normalPOI(p){const loc=coords(p.location);return{id:String(p.id||loc?.join(',')||p.name),name:String(p.name||'未命名地点'),address:[p.pname,p.cityname,p.adname,p.address].filter(v=>typeof v==='string'&&v).join(' '),type:String(p.type||''),tel:typeof p.tel==='string'?p.tel:'',location:loc}}
-function hint(p){if(/餐饮|购物|生活服务/.test(p.type))return '收单 · 商户经营';if(/住宿|酒店/.test(p.type))return '收单 · 企业结算';if(/产业园|工业园/.test(p.name))return '园区走访 · 企业服务';return '对公结算 · 代发服务'}
-function setView(name){document.body.dataset.view=name;document.querySelectorAll('[data-discover]').forEach(e=>e.hidden=name!=='discover');['clients','routes','settings'].forEach(n=>$(n+'View').hidden=n!==name);document.querySelectorAll('.nav button').forEach(b=>{b.classList.toggle('active',b.dataset.view===name);b.setAttribute('aria-current',b.dataset.view===name?'page':'false')});if(name==='clients')renderClients();if(name==='routes')renderRoutes();if(name==='discover')requestAnimationFrame(()=>map?.resize());if(innerWidth<=800)window.scrollTo({top:0,behavior:'instant'})}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-function readableError(value,fallback="服务暂时不可用，请稍后重试。"){const message=typeof value==="string"?value:(value?.info||value?.message||"");const hints={INVALID_USER_KEY:"地图密钥无效，请检查配置。",INVALID_USER_SCODE:"地图安全密钥或域名配置不正确。",USERKEY_PLAT_NOMATCH:"地图密钥类型不匹配，请使用网页地图密钥。",USER_DAILY_QUERY_OVER_LIMIT:"地图服务今日调用额度已用完。",USERKEY_RECYCLED:"地图密钥已失效，请更新配置。",INVALID_USER_DOMAIN:"当前网址不在地图域名白名单中。"};return hints[message]||(!message||/[A-Za-z]/.test(message)?fallback:message)}
-function failMap(message){message=readableError(message,"地图连接失败，请检查网络和地图配置后重试。");$('mapStatus').textContent='地图连接失败';$('mapServiceStatus').textContent='未连接';$('mapNotice').hidden=false;$('mapNotice').innerHTML='<strong>暂时无法连接地图</strong><p>'+esc(message)+'</p><button class="smallbtn" id="retryMap">重新连接</button>';$('retryMap').onclick=()=>location.reload()}
-async function initMap(){try{const key="b59bee04b766f561c2bbb4a61f4659b3";window._AMapSecurityConfig={securityJsCode:"ad8f98fe02bd845ee2a5b0d140546cb2"};await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://webapi.amap.com/maps?v=2.0&key='+encodeURIComponent(key)+'&plugin=AMap.PlaceSearch,AMap.Scale';s.onload=resolve;s.onerror=()=>reject(Error('地图脚本加载失败，请检查网络。'));document.head.appendChild(s);setTimeout(()=>reject(Error('连接超时，请检查网络与高德域名白名单。')),20000)});map=new AMap.Map('map',{zoom:12,lang:'zh_cn',viewMode:'2D',mapStyle:'amap://styles/normal',showIndoorMap:false});map.addControl(new AMap.Scale({position:'LB',offset:new AMap.Pixel(15,8)}));$('mapNotice').hidden=true;$('mapStatus').textContent='高德地图 · 待选择目的地';$('mapServiceStatus').textContent='已连接';$('mapDot').classList.add('live');if(data.active)drawRoute(data.active);map.on('click',e=>{if(selecting){selecting=false;setDestination({name:'地图选定位置',location:coords(e.lnglat)});toast('已选择地图位置')}})}catch(e){failMap(e.message)}}
-let selecting=false;
-$('useCenter').onclick=()=>{if(!requireMap())return;setView('discover');selecting=true;toast('点击地图上的位置，设为商机搜索中心');if(innerWidth<=800)$('map').scrollIntoView({behavior:'smooth',block:'center'})};
-$('zoomIn').onclick=()=>map?.zoomIn();$('zoomOut').onclick=()=>map?.zoomOut();
-let destinationSeq=0;
-$('destinationForm').onsubmit=e=>{e.preventDefault();if(!requireMap())return;const q=$('destinationInput').value.trim();if(!q)return;const seq=++destinationSeq;modal('选择拜访目的地','<div class="empty loading">正在搜索地点…</div>');const ps=new AMap.PlaceSearch({city:$('cityInput').value.trim()||'全国',pageSize:15,extensions:'all'});const timer=setTimeout(()=>{if(seq===destinationSeq)modal('搜索超时','<div class="empty">请检查网络后重新搜索。</div>')},18000);ps.search(q,(status,result)=>{clearTimeout(timer);if(seq!==destinationSeq)return;if(status!=='complete'){modal('未找到目的地','<div class="empty">'+esc(status==='no_data'?'试试添加城市名或更换关键词。':'地点查询失败：'+(readableError(result,'请检查地图密钥权限、域名白名单和服务额度。')))+'</div>');return}const list=(result.poiList?.pois||[]).map(normalPOI).filter(p=>p.location);modal('选择拜访目的地',list.length?list.map((p,i)=>'<button class="result" data-dest="'+i+'"><strong>'+esc(p.name)+'</strong><small>'+esc(p.address)+'</small></button>').join(''):'<div class="empty">没有带坐标的地点，请换一个关键词。</div>');document.querySelectorAll('[data-dest]').forEach(b=>b.onclick=()=>{$('dialog').close();setDestination(list[+b.dataset.dest])})})};
-function setDestination(p){destination=p;$('destinationName').textContent=p.name;map.setZoomAndCenter(15,p.location);if(destMarker)map.remove(destMarker);destMarker=new AMap.Marker({position:p.location,content:'<div class="pin dest"><span>访</span></div>',offset:new AMap.Pixel(-15,-30)});map.add(destMarker);$('mapStatus').textContent='以目的地为中心搜索';searchNearby()}
-function searchNearby(append=false){if(!requireMap()||!destination){toast('请先搜索目的地、地图选点或定位当前位置。');return}const seq=++searchSeq;nearbyBusy=true;if(!append){page=1;pois=[];renderPois();}else page++;const center=[...destination.location],radius=+$('radius').value,c=categories[category];$('loadMore').disabled=true;$('resultCount').textContent='正在发现周边商机…';if(!append)$('poiList').innerHTML='<div class="empty loading">正在查找附近的商户与企业…</div>';if(ring)map.remove(ring);ring=new AMap.Circle({center,radius,strokeColor:'#397bdf',strokeWeight:1,strokeOpacity:.35,fillColor:'#83b2f4',fillOpacity:.07});map.add(ring);const opts={type:c.type,pageSize:20,pageIndex:page,extensions:'all',sortrule:'distance'};const ps=new AMap.PlaceSearch(opts);let settled=false;const finish=(status,r)=>{if(settled||seq!==searchSeq)return;settled=true;nearbyBusy=false;clearTimeout(timer);$('loadMore').disabled=false;if(status==='complete'){const list=(r.poiList?.pois||[]).map(normalPOI).filter(p=>p.location);const seen=new Set(pois.map(p=>p.id));list.forEach(p=>{p.distance=distance(center,p.location);if(!seen.has(p.id)){pois.push(p);seen.add(p.id)}});total=Number(r.poiList?.count)||pois.length;pois.sort((a,b)=>a.distance-b.distance);renderPois();$('resultCount').textContent='已发现 '+pois.length+' 个地点';$('loadMore').hidden=page*20>=total||!list.length;renderMarkers()}else if(status==='no_data'){if(append)page--;renderPois();$('resultCount').textContent=pois.length?'已发现 '+pois.length+' 个地点':'附近暂无匹配地点';$('loadMore').hidden=true}else{if(append)page--;$('resultCount').textContent='查询未成功';if(!append)$('poiList').innerHTML='<div class="empty"><strong>暂时无法获取商机</strong>'+esc(readableError(r,'请检查网络、地图密钥权限、域名白名单与服务额度。'))+'</div>';toast('商机查询失败，请稍后重试。')}};const timer=setTimeout(()=>finish('error',{info:'搜索超时，请检查网络后重试。'}),18000);ps.searchNearBy($('nearbyKeyword').value.trim()||c.keyword||'',center,radius,finish)}
-$('nearbyForm').onsubmit=e=>{e.preventDefault();searchNearby()};$('radius').onchange=()=>{if(destination)searchNearby()};$('loadMore').onclick=()=>{if(!nearbyBusy)searchNearby(true)};document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;document.querySelectorAll('[data-category]').forEach(n=>n.classList.toggle('active',n===b));if(destination)searchNearby()});
-function poiCard(p,i){const saved=data.clients.some(c=>c.id===p.id);return '<article class="card"><div class="poi-top"><div class="poi-icon">'+icon('shop')+'</div><div class="poi-main"><h3>'+esc(p.name)+'</h3><p>'+esc(p.address||'暂无地址')+'</p></div><span class="distance">'+fmtDist(p.distance||0)+'</span></div><div class="tags"><span class="tag">'+esc(p.type.split(';')[0]||'商户 / 企业')+'</span><span class="tag warm">'+esc(hint(p))+'</span></div><div class="cardfoot"><button class="textbtn" data-detail="'+i+'">查看详情 ↗</button><button class="smallbtn '+(saved?'':'primary')+'" data-save="'+i+'">'+(saved?'已收藏':'＋ 收藏客户')+'</button></div></article>'}
-function renderPois(){$('poiList').innerHTML=pois.length?pois.map(poiCard).join(''):'<div class="empty">'+icon('search')+'<strong>这里还没有匹配的商机</strong>试试扩大范围或更换行业关键词。</div>';$('poiList').querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>showPoi(pois[+b.dataset.detail]));$('poiList').querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>saveClient(pois[+b.dataset.save]))}
-function renderMarkers(){map.remove(markers);markers=pois.map((p,i)=>{const m=new AMap.Marker({position:p.location,content:'<div class="pin"><span>'+(i+1)+'</span></div>',offset:new AMap.Pixel(-15,-30)});m.on('click',()=>showPoi(p));return m});map.add(markers)}
-function navigation(p){return 'https://uri.amap.com/navigation?to='+p.location.join(',')+','+encodeURIComponent(p.name)+'&mode=car&coordinate=gaode&callnative=1&src=xingfang'}
-function showPoi(p){selectedPoi=p;const tel=p.tel.split(';')[0].trim();modal(p.name,'<div class="dialogbody"><p>'+esc(p.address||'暂无地址')+'</p><p>'+esc(p.type||'商户 / 企业')+'</p><div class="mutedbox">可参考的拜访切入：'+esc(hint(p))+'<br>请通过实际拜访了解客户需求。</div><p>商户电话：'+(tel?'<a href="tel:'+esc(tel.replace(/[^+\d-]/g,''))+'">'+esc(tel)+'</a>':'高德未提供')+'</p></div><div class="actions"><a class="startbtn" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(navigation(p))+'">导航前往 ↗</a><button class="smallbtn" id="detailSave">收藏 / 跟进</button></div><button class="smallbtn wide" id="detailCenter">以此为目的地查周边</button>');$('detailSave').onclick=()=>{saveClient(p);editClient(p.id)};$('detailCenter').onclick=()=>{$('dialog').close();setView('discover');setDestination(p)}}
-function saveClient(p){if(!data.clients.some(c=>c.id===p.id)){data.clients.unshift({...p,status:'待拜访',contact:'',note:'',nextDate:'',createdAt:Date.now(),updatedAt:Date.now()});const ok=save();if(ok)toast('已加入我的客户');renderPois()}else toast('已在客户列表中')}
-function renderClients(){$('clientTotal').textContent=data.clients.length;$('followTotal').textContent=data.clients.filter(c=>c.status==='跟进中').length;const q=$('clientFilter').value.toLowerCase(),st=$('statusFilter').value;const list=data.clients.filter(c=>(!st||c.status===st)&&[c.name,c.note,c.contact].join(' ').toLowerCase().includes(q));$('clientList').innerHTML=list.length?list.map(c=>'<article class="card"><div class="poi-top"><div class="poi-icon">'+icon('shop')+'</div><div class="poi-main"><h3>'+esc(c.name)+'</h3><p>'+esc(c.address)+'</p></div></div><div class="tags"><span class="tag">'+esc(c.status)+'</span>'+(c.nextDate?'<span class="tag warm">下次跟进 '+esc(c.nextDate)+'</span>':'')+'</div>'+(c.note?'<p class="sub" style="margin-bottom:12px">'+esc(c.note)+'</p>':'')+'<div class="cardfoot"><button class="textbtn" data-client-location="'+esc(c.id)+'">位置 / 导航</button><button class="smallbtn primary" data-edit="'+esc(c.id)+'">记录跟进</button></div></article>').join(''):'<div class="empty">'+icon('users')+'<strong>客户关系，从一次发现开始</strong>在发现页收藏商户，即可记录跟进情况。</div>';$('clientList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editClient(b.dataset.edit));$('clientList').querySelectorAll('[data-client-location]').forEach(b=>b.onclick=()=>showPoi(data.clients.find(c=>c.id===b.dataset.clientLocation)))}
-$('clientFilter').oninput=renderClients;$('statusFilter').onchange=renderClients;
-function editClient(id){const c=data.clients.find(c=>c.id===id);if(!c)return;modal('客户跟进','<form id="editForm"><p>'+esc(c.name)+'</p><label class="field">跟进状态<select id="editStatus">'+['待拜访','跟进中','已合作','暂不跟进'].map(s=>'<option'+(s===c.status?' selected':'')+'>'+s+'</option>').join('')+'</select></label><label class="field">联系人 / 联系方式<input id="editContact" maxlength="150" value="'+esc(c.contact)+'" placeholder="填写经客户同意留存的信息"></label><label class="field">下次跟进日期<input id="editDate" type="date" value="'+esc(c.nextDate)+'"></label><label class="field">拜访备注<textarea id="editNote" maxlength="2000" placeholder="沟通情况、需求与下一步安排">'+esc(c.note)+'</textarea></label><button class="startbtn wide">保存跟进记录</button><button type="button" class="textbtn wide" id="removeClient">移除此客户</button></form>');$('editForm').onsubmit=e=>{e.preventDefault();Object.assign(c,{status:$('editStatus').value,contact:$('editContact').value.trim(),note:$('editNote').value.trim(),nextDate:$('editDate').value,updatedAt:Date.now()});if(save()){$('dialog').close();toast('跟进记录已保存')}renderClients()};$('removeClient').onclick=()=>{if(!confirm('移除“'+c.name+'”及其跟进备注？'))return;data.clients=data.clients.filter(x=>x.id!==id);save();$('dialog').close();renderClients();renderPois()}}
-// Browser Geolocation yields WGS-84; AMap uses GCJ-02 in mainland China.
-function toGCJ(lng,lat){if(lng<72.004||lng>137.8347||lat<.8293||lat>55.8271)return[lng,lat];const pi=Math.PI,x=lng-105,y=lat-35;let dlat=-100+2*x+3*y+.2*y*y+.1*x*y+.2*Math.sqrt(Math.abs(x));let dlng=300+x+2*y+.1*x*x+.1*x*y+.1*Math.sqrt(Math.abs(x));dlat+=(20*Math.sin(6*x*pi)+20*Math.sin(2*x*pi))*2/3;dlat+=(20*Math.sin(y*pi)+40*Math.sin(y/3*pi))*2/3;dlat+=(160*Math.sin(y/12*pi)+320*Math.sin(y*pi/30))*2/3;dlng+=(20*Math.sin(6*x*pi)+20*Math.sin(2*x*pi))*2/3;dlng+=(20*Math.sin(x*pi)+40*Math.sin(x/3*pi))*2/3;dlng+=(150*Math.sin(x/12*pi)+300*Math.sin(x/30*pi))*2/3;const rad=lat/180*pi,sin=Math.sin(rad),magic=1-.00669342162296594323*sin*sin,sqrt=Math.sqrt(magic);return[lng+dlng*180/(6378245/sqrt*Math.cos(rad)*pi),lat+dlat*180/((6378245*(1-.00669342162296594323))/(magic*sqrt)*pi)]}
-function geoError(e){return e.code===1?'定位权限被拒绝，请在浏览器或系统设置中允许定位。':e.code===3?'定位超时，请到信号良好的位置重试。':'暂时无法定位，请开启系统定位并检查网络。'}
-function geoAvailable(){if(!window.isSecureContext){toast('定位需要使用安全连接的网址或本机预览地址。');return false}if(!navigator.geolocation){toast('当前浏览器不支持定位，请使用手机系统浏览器。');return false}return true}
-function showUser(p){lastLocation=p;if(!map)return;if(userMarker)userMarker.setPosition(p);else{userMarker=new AMap.Marker({position:p,content:'<div class="userpin"></div>',offset:new AMap.Pixel(-9,-9),zIndex:150});map.add(userMarker)}}
-$('locateBtn').onclick=()=>{if(!geoAvailable()||!requireMap())return;$('locateBtn').disabled=true;navigator.geolocation.getCurrentPosition(pos=>{$('locateBtn').disabled=false;const p=toGCJ(pos.coords.longitude,pos.coords.latitude);showUser(p);if(pos.coords.accuracy>200)toast('定位精度较低，可通过地图选点调整搜索中心。');setDestination({name:'我的当前位置',location:p})},e=>{$('locateBtn').disabled=false;toast(geoError(e))},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
-function routeLength(r){return r.segments.reduce((sum,s)=>sum+s.reduce((n,p,i)=>n+(i?distance(s[i-1].location,p.location):0),0),0)}
-function duration(r){return (r.elapsed||0)+(r.running&&r.since?Date.now()-r.since:0)}
-function timeText(ms){const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
-function updateRecord(){const r=data.active;$('liveKm').textContent=r?(routeLength(r)/1000).toFixed(2):'0.00';$('liveTime').textContent=r?timeText(duration(r)):'00:00';$('recordStatus').textContent=r?(r.running?'正在记录拜访路线':'路线已暂停'):'开启今天的拜访';$('recordHint').textContent=r?(r.running?'保持页面在前台，持续记录定位':'点击继续，记录下一段路线'):'记录真实路线，让每一步可回顾';$('recordBtn').innerHTML=icon(r?.running?'pause':'play')+'<span>'+(r?(r.running?'暂停':'继续记录'):'开始记录')+'</span>';$('finishBtn').hidden=!r;}
-async function holdScreen(){try{wake=await navigator.wakeLock?.request('screen')}catch(e){}}
-function releaseScreen(){wake?.release().catch(()=>{});wake=null}
-function capture(pos,generation){if(generation!==locationGeneration||!data.active?.running)return;const {longitude,latitude,accuracy}=pos.coords;if(!Number.isFinite(accuracy)||accuracy>100){$('recordHint').textContent='定位精度不足，等待更准确的位置';return}if(Date.now()-pos.timestamp>30000)return;const p={location:toGCJ(longitude,latitude),time:pos.timestamp,accuracy};const r=data.active;let seg=r.segments[r.segments.length-1];let last=seg[seg.length-1];if(last){const dt=(p.time-last.time)/1000,dist=distance(last.location,p.location);if(dt<=0)return;if(dt>90){seg=[];r.segments.push(seg);last=null}else if(dist/dt>55||dist<Math.max(8,Math.min(accuracy,30)/2))return}seg.push(p);showUser(p.location);$('recordHint').textContent='定位精度约 '+Math.round(accuracy)+' 米 · 记录中';if(seg.length===1)map?.setZoomAndCenter(16,p.location);drawRoute(r);r.elapsed=duration(r);r.since=Date.now();save();updateRecord()}
-function startWatch(){const generation=++locationGeneration;watchId=navigator.geolocation.watchPosition(p=>capture(p,generation),e=>{if(generation!==locationGeneration)return;pauseRoute();toast(geoError(e))},{enableHighAccuracy:true,timeout:20000,maximumAge:0});holdScreen()}
-function pauseRoute(){const r=data.active;if(!r?.running)return;r.elapsed=duration(r);r.running=false;r.since=null;locationGeneration++;if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;releaseScreen();save();updateRecord();renderRoutes()}
-function toggleRecord(){if(recordStarting)return;if(data.active?.running){pauseRoute();toast('已暂停，继续后将记录新的一段');return}if(!geoAvailable())return;if(data.active){data.active.running=true;data.active.since=Date.now();data.active.segments.push([]);save();startWatch();updateRecord();return}modal('开始一段新的拜访','<p class="dialogbody">记录将获取你的位置并保存在当前浏览器。请保持页面在前台；切换应用、锁屏或关闭页面会暂停或中断记录。</p><label class="field">路线名称<input id="routeName" maxlength="80" value="'+esc(destination?.name?destination.name+'拜访':'我的拜访路线')+'"></label><button id="confirmStart" class="startbtn wide">允许定位并开始记录</button>');$('confirmStart').onclick=()=>{const name=$('routeName').value.trim()||'我的拜访路线';$('dialog').close();recordStarting=true;$('recordBtn').disabled=true;toast('正在获取起点位置…');navigator.geolocation.getCurrentPosition(pos=>{recordStarting=false;$('recordBtn').disabled=false;if(document.hidden){toast('页面已切到后台，请回到页面重新开始。');return}if(pos.coords.accuracy>100){toast('定位精度不足 100 米，请到开阔处重试。');return}data.active={id:crypto.randomUUID(),name,startedAt:Date.now(),elapsed:0,since:Date.now(),running:true,segments:[[]]};locationGeneration++;capture(pos,locationGeneration);save();startWatch();updateRecord();toast('已开始记录真实拜访路线')},e=>{recordStarting=false;$('recordBtn').disabled=false;toast(geoError(e))},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}}
-$('recordBtn').onclick=toggleRecord;
-$('finishBtn').onclick=()=>{if(!data.active)return;pauseRoute();const r=data.active;modal('保存本次拜访','<p class="dialogbody">'+esc(r.name)+'<br>'+fmtDist(routeLength(r))+' · '+timeText(r.elapsed)+'</p><label class="field">拜访小结<textarea id="routeNote" maxlength="2000" placeholder="今天拜访了哪些客户，有什么收获？"></textarea></label><button class="startbtn wide" id="confirmFinish">保存到拜访足迹</button>');$('confirmFinish').onclick=()=>{r.note=$('routeNote').value.trim();r.endedAt=Date.now();r.segments=r.segments.filter(s=>s.length);delete r.since;r.running=false;data.routes.unshift(r);data.active=null;if(save()){$('dialog').close();toast('本次路线已保存')}updateRecord();renderRoutes()}};
-function drawRoute(r){if(!map)return;map.remove(routeLines);routeLines=[];r.segments.forEach(seg=>{if(seg.length>1){const line=new AMap.Polyline({path:seg.map(p=>p.location),strokeColor:'#246cda',strokeWeight:6,strokeOpacity:.9,lineJoin:'round',showDir:true});routeLines.push(line)}else if(seg.length===1){routeLines.push(new AMap.CircleMarker({center:seg[0].location,radius:5,fillColor:'#246cda',fillOpacity:1,strokeColor:'#fff',strokeWeight:2}))}});map.add(routeLines)}
-function renderRoutes(){$('routeTotal').textContent=data.routes.length;$('routeKm').textContent=(data.routes.reduce((n,r)=>n+routeLength(r),0)/1000).toFixed(1);$('activeRouteInfo').innerHTML=data.active?'<div class="banner">有一段'+(data.active.running?'正在记录':'已暂停')+'的拜访路线。<button class="textbtn" id="backRecord">返回记录 →</button></div>':'';if($('backRecord'))$('backRecord').onclick=()=>setView('discover');$('routeList').innerHTML=data.routes.length?data.routes.map(r=>'<article class="card"><div class="poi-top"><div class="poi-icon">'+icon('route')+'</div><div class="poi-main"><h3>'+esc(r.name)+'</h3><p>'+new Date(r.startedAt).toLocaleString('zh-CN',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</p></div></div><div class="tags"><span class="tag">'+fmtDist(routeLength(r))+'</span><span class="tag">'+timeText(r.elapsed)+'</span><span class="tag">'+r.segments.reduce((n,s)=>n+s.length,0)+' 个定位点</span></div>'+(r.note?'<p class="sub" style="margin-bottom:10px">'+esc(r.note)+'</p>':'')+'<div class="cardfoot"><button class="textbtn" data-replay="'+esc(r.id)+'">地图回看 ↗</button><button class="smallbtn" data-export-route="'+esc(r.id)+'">导出路线文件</button></div></article>').join(''):'<div class="empty">'+icon('route')+'<strong>每一步，都值得被记录</strong>在发现页点击“开始记录”，完成后在这里回看。</div>';$('routeList').querySelectorAll('[data-replay]').forEach(b=>b.onclick=()=>{if(!requireMap())return;const r=data.routes.find(x=>x.id===b.dataset.replay);setView('discover');drawRoute(r);if(routeLines.length)map.setFitView(routeLines,false,[60,60,140,60]);else toast('这条路线没有有效定位点');$('mapStatus').textContent='历史路线 · '+r.name});$('routeList').querySelectorAll('[data-export-route]').forEach(b=>b.onclick=()=>exportRoute(data.routes.find(x=>x.id===b.dataset.exportRoute)))}
-function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-function safeName(s){return s.replace(/[\\/:*?"<>|]/g,'_').slice(0,70)}
-function fromGCJ(p){let guess=[...p];for(let i=0;i<5;i++){const projected=toGCJ(...guess);guess=[guess[0]+p[0]-projected[0],guess[1]+p[1]-projected[1]]}return guess}
-function exportRoute(r){const features=r.segments.filter(s=>s.length).map((seg,i)=>({type:'Feature',properties:{name:r.name,segment:i+1,startedAt:new Date(seg[0].time).toISOString(),note:r.note||'',coordinateSystem:'WGS84 (converted from GCJ02)'},geometry:seg.length>1?{type:'LineString',coordinates:seg.map(p=>fromGCJ(p.location))}:{type:'Point',coordinates:fromGCJ(seg[0].location)}}));download(safeName(r.name)+'.geojson',JSON.stringify({type:'FeatureCollection',features},null,2),'application/geo+json')}
-$('exportAll').onclick=()=>{if(data.active?.running){data.active.elapsed=duration(data.active);data.active.since=Date.now();save()}download('行访备份-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2),'application/json')};
-$('exportClients').onclick=()=>{const cell=v=>'"'+String(v??'').replace(/^[=+@\-\t\r]/,"'$&").replace(/"/g,'""')+'"';const rows=[['客户名称','地址','类型','商户电话','状态','联系人','下次跟进','备注'],...data.clients.map(c=>[c.name,c.address,c.type,c.tel,c.status,c.contact,c.nextDate,c.note])];download('行访客户.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')};
-function validateBackup(b){if(!b||b.version!==1||!Array.isArray(b.clients)||!Array.isArray(b.routes)||b.clients.length>5000||b.routes.length>1000)throw Error('不是有效的行访备份文件');const str=(s,max)=>typeof s==='string'&&s.length<=max;const loc=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;for(const c of b.clients){if(!str(c.id,200)||!str(c.name,200)||!loc(c.location)||!['待拜访','跟进中','已合作','暂不跟进'].includes(c.status))throw Error('客户数据格式不正确');for(const k of ['address','type','tel','contact','note','nextDate'])if(!str(c[k]??'',3000))throw Error('客户文本格式不正确')}for(const r of [...b.routes,...(b.active?[b.active]:[])]){if(!str(r.id,200)||!str(r.name,200)||!Number.isFinite(r.startedAt)||!Number.isFinite(r.elapsed)||r.elapsed<0||!Array.isArray(r.segments)||r.segments.length>10000)throw Error('路线数据格式不正确');if(r.note!==undefined&&!str(r.note,3000))throw Error('路线备注格式不正确');for(const s of r.segments){if(!Array.isArray(s)||s.length>100000)throw Error('路线数据过大');for(const p of s)if(!loc(p.location)||!Number.isFinite(p.time))throw Error('定位点格式不正确')}}return b}
-$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>20*1024*1024)throw Error('备份文件不能超过二十兆字节');const b=validateBackup(JSON.parse(await file.text()));if(!confirm('合并备份中的 '+b.clients.length+' 个客户与 '+b.routes.length+' 条路线？相同编号保留当前记录。'))return;const merge=(a,x)=>{const ids=new Set(a.map(y=>y.id));x.forEach(y=>{if(!ids.has(y.id)){a.push(y);ids.add(y.id)}})};merge(data.clients,b.clients);merge(data.routes,b.routes);if(b.active&&!data.active&&!data.routes.some(r=>r.id===b.active.id))data.active={...b.active,running:false,since:null};if(save())toast('备份已合并');renderClients();renderRoutes();updateRecord()}catch(e){toast('导入失败：'+readableError(e,'文件格式不正确，请选择有效的行访备份文件。'))}finally{$('importFile').value=''}};
-$('helpBtn').onclick=()=>modal('让每次拜访更有方向','<div class="dialogbody"><p>① 搜索目的地，并选择准确地点。</p><p>② 选择行业与范围，发现周边商户；收藏感兴趣的客户。</p><p>③ 点击开始记录，允许定位，记录真实路线。</p><p>④ 在客户页记下跟进情况，在足迹页回看路线。</p><div class="mutedbox">定位需要安全连接和设备授权。记录时请保持页面在前台；切换应用或锁屏可能中断轨迹。建议用手机系统浏览器打开。</div><p>记录只在当前浏览器保存，可在工作台导出备份。</p></div>');
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&data.active?.running){pauseRoute();toast('页面进入后台，路线已暂停。返回后点击继续。')}});window.addEventListener('pagehide',pauseRoute);window.addEventListener('beforeunload',e=>{if(data.active?.running){pauseRoute();e.preventDefault();e.returnValue=''}});window.addEventListener('online',()=>toast('网络已恢复，可重新搜索商机'));window.addEventListener('offline',()=>toast('当前无网络；地图搜索暂不可用，本地记录仍保留。'));
-$('dateLabel').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});setInterval(updateRecord,1000);updateRecord();renderRoutes();initMap();
-</script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#245fcb" />
+    <meta
+      name="description"
+      content="行访，银行客户经理的移动拜访工作台。记录路线、发现附近商户、管理客户跟进。"
+    />
+    <title>行访 · 客户经理工作台</title>
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body data-view="explore" data-host="bank">
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-compass" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m16 8-3 5-5 3 3-5 5-3Z" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 5 5" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2.3" />
+        </symbol>
+        <symbol id="i-locate" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
+        </symbol>
+        <symbol id="i-route" viewBox="0 0 24 24">
+          <circle cx="6" cy="5" r="2" />
+          <circle cx="18" cy="19" r="2" />
+          <path d="M8 5h8a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h8" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+          <circle cx="9" cy="7" r="3" />
+          <path d="M3 20v-3a6 6 0 0 1 12 0v3m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v2" />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="6" height="6" rx="1" />
+          <rect x="15" y="3" width="6" height="6" rx="1" />
+          <rect x="3" y="15" width="6" height="6" rx="1" />
+          <rect x="15" y="15" width="6" height="6" rx="1" />
+        </symbol>
+        <symbol id="i-shop" viewBox="0 0 24 24">
+          <path
+            d="M4 10v11h16V10M3 10l2-7h14l2 7M3 10c1 3 4 3 6 0 1 3 5 3 6 0 2 3 5 3 6 0M9 21v-7h6v7"
+          />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9 9a3 3 0 1 1 4 3c-1 0-1 2-1 2m0 3h.01" />
+        </symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h18l-4-4M21 17H3l4 4" /></symbol>
+        <symbol id="i-case" viewBox="0 0 24 24">
+          <rect x="3" y="6" width="18" height="15" rx="3" />
+          <path d="M8 6V3h8v3M3 12l9 2 9-2m-9 0v4" />
+        </symbol>
+        <symbol id="i-list" viewBox="0 0 24 24">
+          <rect x="5" y="4" width="15" height="18" rx="2" />
+          <rect x="9" y="2" width="7" height="4" rx="1" fill="white" />
+          <path d="m8 13 3 3 6-6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" /></symbol>
+        <symbol id="i-bank" viewBox="0 0 24 24">
+          <path d="M2 9h20L12 3 2 9ZM5 12v6m5-6v6m4-6v6m5-6v6M3 21h18" />
+        </symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24">
+          <path d="M4 15a7 7 0 0 1-2-5 8 7 0 0 1 16-1M4 15l-1 4 4-2" />
+          <path d="M20 19a7 6 0 1 0-4 2l5 1-1-3" />
+          <path d="M7 9h.1m4.8 0h.1M13 15h.1m4 0h.1" stroke-width="2.7" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 6v6l4 2" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M15 5V3H3v12h2" />
+        </symbol>
+        <symbol id="i-map" viewBox="0 0 24 24">
+          <path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="mast">
+      <button id="home" class="wordmark" aria-label="行访首页">
+        <span class="logo"
+          ><svg class="icon"><use href="#i-route" /></svg></span
+        >行访
+      </button>
+      <span class="app-name">客户经理外拓工作台</span><span class="demo-tag" id="modeTag">演示</span>
+      <div class="host-switch" aria-label="模拟运行环境">
+        <button data-host="bank">
+          <svg class="icon"><use href="#i-bank" /></svg>行内 App
+        </button>
+        <button data-host="wecom">
+          <svg class="icon"><use href="#i-chat" /></svg>企业微信
+        </button>
+      </div>
+      <button class="field-toggle" id="modeBtn">实地模式</button>
+    </header>
+    <div id="shell">
+      <nav class="rail" id="demoNav" aria-label="演示主导航"></nav>
+      <main id="demo">
+        <section id="caseHead"></section>
+        <section id="demoMap" aria-label="虚构商户走访示意图">
+          <div class="canvas" id="scene">
+            <div class="terrain"></div>
+            <div id="roads"></div>
+            <svg id="line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="markers"></div>
+          </div>
+          <div class="map-tag" id="mapTag"></div>
+          <div class="demo-controls">
+            <button data-action="zoom-in" aria-label="放大示意图">＋</button
+            ><button data-action="zoom-out" aria-label="缩小示意图">−</button
+            ><button data-action="reset-zoom" aria-label="重置视野">
+              <svg class="icon"><use href="#i-locate" /></svg>
+            </button>
+          </div>
+          <div id="insight"></div>
+          <span class="map-credit">街区示意 · 仅供演示</span>
+        </section>
+        <section id="caseList"></section>
+        <section id="otherPage" hidden></section>
+      </main>
+      <main id="field" class="workspace" hidden>
+        <aside class="sidebar">
+          <section class="discover-intro" data-discover>
+            <p class="eyebrow">实地模式</p>
+            <div class="heading">
+              <div>
+                <h1>实地搜索</h1>
+                <p>真实定位与本机客户资料独立保存。</p>
+              </div>
+              <button class="iconbtn" id="helpBtn" aria-label="使用说明">
+                <svg class="icon"><use href="#i-help" /></svg>
+              </button>
+            </div>
+            <form id="destinationForm" class="searchbox">
+              <svg class="icon"><use href="#i-search" /></svg
+              ><input
+                id="destinationInput"
+                type="search"
+                placeholder="搜索目的地、企业或商圈"
+                aria-label="目的地名称"
+                maxlength="80"
+                required
+                autocomplete="off"
+              /><button aria-label="搜索目的地">
+                <svg class="icon"><use href="#i-arrow" /></svg>
+              </button>
+            </form>
+            <label class="cityline"
+              >搜索城市
+              <input
+                id="cityInput"
+                placeholder="全国（可填城市）"
+                aria-label="搜索城市"
+                maxlength="30"
+              /><span>支持全国地点搜索</span></label
+            >
+          </section>
+          <section class="discover-results" data-discover>
+            <div class="destination">
+              <svg class="icon"><use href="#i-pin" /></svg>
+              <div>
+                <small>商机搜索中心</small
+                ><strong id="destinationName">先选择目的地，或定位当前位置</strong>
+              </div>
+              <button class="textbtn" id="useCenter">地图选点</button>
+            </div>
+            <div class="sectionhead">
+              <h2>周边商机</h2>
+              <select id="radius" class="radius" aria-label="周边搜索半径">
+                <option value="500">500 米内</option>
+                <option value="1000" selected>1 公里内</option>
+                <option value="3000">3 公里内</option>
+                <option value="5000">5 公里内</option>
+              </select>
+            </div>
+            <div class="chips" id="categories">
+              <button class="chip active" data-category="all">全部</button
+              ><button class="chip" data-category="dining">餐饮</button
+              ><button class="chip" data-category="retail">零售</button
+              ><button class="chip" data-category="company">企业</button
+              ><button class="chip" data-category="park">园区</button
+              ><button class="chip" data-category="hotel">酒店</button>
+            </div>
+            <form class="keyword" id="nearbyForm">
+              <input
+                id="nearbyKeyword"
+                placeholder="细化搜索，如：咖啡、科技公司"
+                aria-label="周边商机关键词"
+                maxlength="60"
+              /><button>查找商机</button>
+            </form>
+            <div class="listmeta">
+              <span id="resultCount">等待选择搜索中心</span><span>按直线距离排序</span>
+            </div>
+            <div id="poiList" aria-live="polite">
+              <div class="empty">
+                <svg class="icon"><use href="#i-compass" /></svg
+                ><strong>下一位客户，就在附近</strong>搜索拜访目的地，即可发现周边商户、企业与园区。
+              </div>
+            </div>
+            <button id="loadMore" class="smallbtn wide" hidden>加载更多商机</button>
+            <p class="source">
+              地点来源：高德地图 · 商机为待核实的潜在客户线索<br />业务切入建议仅按场所类型提供，不代表实际需求。
+            </p>
+          </section>
+          <section id="clientsView" class="other-view" hidden>
+            <p class="eyebrow">让客户关系持续生长</p>
+            <h1 class="viewtitle">我的客户</h1>
+            <p class="sub">把发现留下，让每次跟进都有记录。</p>
+            <div class="statgrid">
+              <div class="stat"><b id="clientTotal">0</b><span>已收藏客户</span></div>
+              <div class="stat"><b id="followTotal">0</b><span>跟进中</span></div>
+            </div>
+            <label class="field"
+              >查找客户<input id="clientFilter" type="search" placeholder="名称、备注或联系人" /></label
+            ><select id="statusFilter" class="radius" aria-label="客户状态筛选">
+              <option value="">全部状态</option>
+              <option>待拜访</option>
+              <option>跟进中</option>
+              <option>已合作</option>
+              <option>暂不跟进</option>
+            </select>
+            <div id="clientList" style="margin-top: 16px"></div>
+          </section>
+          <section id="routesView" class="other-view" hidden>
+            <p class="eyebrow">记录每一段用心的拜访</p>
+            <h1 class="viewtitle">拜访足迹</h1>
+            <p class="sub">真实记录行走与行车轨迹，回看每一段拜访。</p>
+            <div class="mutedbox">
+              记录时请保持页面在前台。切换应用或锁屏可能中断定位；返回后点击继续。距离为定位轨迹估算。
+            </div>
+            <div id="activeRouteInfo"></div>
+            <div class="statgrid">
+              <div class="stat"><b id="routeTotal">0</b><span>已完成路线</span></div>
+              <div class="stat"><b id="routeKm">0.0</b><span>累计公里</span></div>
+            </div>
+            <div id="routeList"></div>
+          </section>
+          <section id="settingsView" class="other-view" hidden>
+            <p class="eyebrow">你的移动工作台</p>
+            <h1 class="viewtitle">工作台</h1>
+            <p class="sub">轻装出发，安心保存。</p>
+            <div class="card">
+              <div class="poi-top">
+                <div class="poi-icon">
+                  <svg class="icon"><use href="#i-users" /></svg>
+                </div>
+                <div class="poi-main">
+                  <h3>银行客户经理</h3>
+                  <p>商户拓展 · 企业拜访 · 园区走访</p>
+                </div>
+              </div>
+            </div>
+            <div class="sectionhead"><h2>数据与备份</h2></div>
+            <p class="privacy">
+              客户、备注和路线仅保存在当前设备的此浏览器中，不跨设备同步。清理浏览器数据会删除记录，请定期导出备份。
+            </p>
+            <button id="exportAll" class="startbtn wide">
+              <svg class="icon"><use href="#i-download" /></svg>导出完整备份</button
+            ><button id="exportClients" class="smallbtn wide">导出客户表格</button
+            ><button id="importBtn" class="smallbtn wide">导入备份（合并记录）</button
+            ><button id="mapConnect" class="smallbtn wide">配置地图服务</button
+            ><button id="fieldPlan" class="smallbtn wide">实地拜访计划</button
+            ><input id="importFile" type="file" accept="application/json,.json" hidden />
+            <div class="sectionhead"><h2>使用说明</h2></div>
+            <div class="settings-row"><span>路线定位</span><small>需安全连接与定位权限</small></div>
+            <div class="settings-row">
+              <span>地图服务</span><small id="mapServiceStatus">正在连接</small>
+            </div>
+            <div class="settings-row"><span>使用方式</span><small>地图需配置代理</small></div>
+            <p class="privacy" style="margin-top: 20px">
+              地图和地点搜索需要网络。地图服务会接收搜索位置与关键词。仅在你点击定位或开始记录后获取设备位置。商户信息和联系方式以高德返回及实际核实为准。
+            </p>
+            <p class="source">行访 · 为有温度的客户关系而设计<br />实地模式 · 本机数据</p>
+          </section>
+        </aside>
+        <section class="maparea" aria-label="拜访地图">
+          <div id="map"></div>
+          <div class="map-top">
+            <div class="mapbadge">
+              <span id="mapDot" class="dot"></span><span id="mapStatus">正在连接高德地图</span>
+            </div>
+            <div class="mapbadge">发现 · 连接 · 拜访</div>
+          </div>
+          <div id="mapNotice" class="mapnotice">
+            <strong>正在展开你的拜访地图</strong>
+            <p>连接高德地图服务中…</p>
+          </div>
+          <div class="map-controls">
+            <button id="locateBtn" class="iconbtn" aria-label="定位当前位置">
+              <svg class="icon"><use href="#i-locate" /></svg></button
+            ><button id="zoomIn" class="iconbtn" aria-label="放大地图">
+              <svg class="icon"><use href="#i-plus" /></svg></button
+            ><button id="zoomOut" class="iconbtn" aria-label="缩小地图">
+              <svg class="icon"><use href="#i-minus" /></svg>
+            </button>
+          </div>
+          <div class="recordbar">
+            <div class="recordlabel">
+              <strong id="recordStatus">开启今天的拜访</strong
+              ><small id="recordHint">记录真实路线，让每一步可回顾</small>
+            </div>
+            <div class="metric"><span id="liveKm">0.00</span><small>公里</small></div>
+            <div class="metric"><span id="liveTime">00:00</span><small>记录时长</small></div>
+            <button id="recordBtn" class="startbtn">
+              <svg class="icon"><use href="#i-play" /></svg><span>开始记录</span></button
+            ><button id="finishBtn" class="stopbtn" hidden>结束</button>
+          </div>
+        </section>
+        <nav class="nav" aria-label="实地导航">
+          <button data-view="discover">
+            <svg class="icon"><use href="#i-compass" /></svg><span>地图</span>
+          </button>
+          <button data-view="clients">
+            <svg class="icon"><use href="#i-users" /></svg><span>客户</span>
+          </button>
+          <button data-view="routes">
+            <svg class="icon"><use href="#i-route" /></svg><span>足迹</span>
+          </button>
+          <button data-view="settings">
+            <svg class="icon"><use href="#i-grid" /></svg><span>工作台</span>
+          </button>
+        </nav>
+      </main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="dialoghead">
+        <h2 id="dialogTitle"></h2>
+        <button class="iconbtn" id="closeDialog" aria-label="关闭弹窗">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script src="./cases.js"></script>
+    <script src="./field.js"></script>
+    <script src="./legacy.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
